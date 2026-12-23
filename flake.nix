@@ -87,11 +87,13 @@
             "--disable-features=Translate,MediaRouter"
           )
 
-          if [ "''${BROWSER_USE_HEADED:-0}" = "1" ]; then
-            args+=("--ozone-platform=wayland")
-            export WAYLAND_DISPLAY="''${WAYLAND_DISPLAY:-wayland-1}"
-          else
+          if [ "''${BROWSER_USE_HEADLESS:-0}" = "1" ]; then
             args+=("--headless=new")
+          else
+            export OZONE_PLATFORM=wayland
+            export WAYLAND_DISPLAY="''${WAYLAND_DISPLAY:-wayland-1}"
+            export XDG_RUNTIME_DIR="''${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+            args+=("--ozone-platform=wayland" "--class=browser-use")
           fi
 
           ca=/var/lib/nono/ca.crt

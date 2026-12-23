@@ -7,8 +7,8 @@ nixpkgs Chromium instance.
 - Browser Use is pinned to `browser-use==1.0.9` in a uv2nix Python environment.
 - The wrapper launches `${pkgs.chromium}/bin/chromium` directly (never
   `browser-use install`, never your personal Chrome) with a temporary profile,
-  sandbox enabled, headless by default, Wayland when `BROWSER_USE_HEADED=1`,
-  and the nono proxy CA SPKI flag when available.
+  sandbox enabled, headed on Wayland by default (`BROWSER_USE_HEADLESS=1` for
+  headless), and the nono proxy CA SPKI flag when available.
 - `BU_CDP_URL` is set to that isolated Chromium's loopback CDP endpoint and
   `BU_NAME` is unique per process so the browser-harness daemon never reuses
   the user's Chrome connection.
