@@ -1,0 +1,12 @@
+[project]
+name = "browser-use-mcp"
+version = "0.1.0"
+description = "Secure local Browser Use MCP wrapper"
+requires-python = ">=3.12"
+dependencies = [
+  "browser-use==1.0.9",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
