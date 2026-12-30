@@ -15,7 +15,9 @@ nixpkgs Chromium instance.
 - Chromium updates with nixpkgs on `nix flake update` + rebuild; the flake
   check asserts the wrapper contains the exact `${pkgs.chromium}` store path.
 - Telemetry/update checks are disabled (`BROWSER_USE_OFFLINE=1`,
-  `BROWSER_USE_NO_UPDATE_CHECK=1`) and `BROWSER_USE_API_KEY` is unset.
+  `BROWSER_USE_NO_UPDATE_CHECK=1`), `BROWSER_USE_API_KEY` is unset, and
+  `PYTHONPATH`/`PYTHONHOME` are cleared so a caller's Python environment cannot
+  shadow the pinned venv's packages.
 
 ## Use
 

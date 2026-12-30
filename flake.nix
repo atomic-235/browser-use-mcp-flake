@@ -135,6 +135,8 @@
           export BROWSER_USE_OFFLINE=1
           export BROWSER_USE_NO_UPDATE_CHECK=1
           unset BROWSER_USE_API_KEY
+          # Never let a caller's Python environment leak into the pinned venv.
+          unset PYTHONPATH PYTHONHOME
 
           ${venv}/bin/browser-use --cli-mcp <&0 &
           mcp_pid=$!
@@ -152,6 +154,7 @@
 
       checks.${system}.default = pkgs.runCommand "browser-use-mcp-check" { } ''
         grep -Fq '${pkgs.chromium}/bin/chromium' ${browserUseMcp}/bin/browser-use-mcp
+        grep -Fq 'unset PYTHONPATH PYTHONHOME' ${browserUseMcp}/bin/browser-use-mcp
         ${pkgs.chromium}/bin/chromium --version >/dev/null
         mkdir -p "$out"
       '';
