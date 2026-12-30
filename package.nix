@@ -37,7 +37,20 @@ let
     buildCommand = ''
       export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
       curl -fsSL --cacert "$SSL_CERT_FILE" -o "$out" ${lib.escapeShellArg url}
-      chmod +x "$out"
+    '';
+  };
+
+  runtime = stdenvNoCC.mkDerivation {
+    pname = "browser-use-runtime";
+    version = data.version;
+
+    src = bundle;
+    dontUnpack = true;
+
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 "$src" "$out/bin/browser-use-runtime"
+      runHook postInstall
     '';
   };
 
@@ -136,7 +149,7 @@ let
       # Never let a caller's Python environment leak into the bundled runtime.
       unset PYTHONPATH PYTHONHOME
 
-      ${bundle} --cli-mcp <&0 &
+      ${runtime}/bin/browser-use-runtime --cli-mcp <&0 &
       mcp_pid=$!
       status=0
       wait "$mcp_pid" || status=$?
